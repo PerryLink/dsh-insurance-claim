@@ -1,0 +1,54 @@
+{
+  "name": "dsh-insurance-claim",
+  "version": "0.1.0",
+  "description": "医保结算清单/DRG-DIP 算术与一致性核对工具：核对逐项金额、总额、可选政策字段与 DRG 测算，输出核对底稿与差异清单（仅算术提示，不做分组或临床判断）。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./lib/claim.mjs": "./lib/claim.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-0 <0.4.0-0"
+  },
+  "scripts": {
+    "check": "node --test tests/*.test.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "insurance-claim",
+    "medical-insurance",
+    "drg",
+    "dip",
+    "settlement",
+    "arithmetic-check",
+    "medicare"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-insurance-claim.git"
+  },
+  "author": {
+    "name": "PerryLink",
+    "url": "https://github.com/PerryLink"
+  }
+}

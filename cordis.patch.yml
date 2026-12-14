@@ -1,0 +1,9 @@
+# dsh-insurance-claim bundle layer: register the insurance_claim_check tool.
+# No storage, files, or network: the tool only checks the inline `claim` JSON.
+# `tolerance` is the default comparison tolerance in 元 (0.01 = 1 分); a tool
+# call may override it per call. See README.md for formulas and scope limits.
+- insert:
+    - id: dsh-insurance-claim
+      name: dsh-insurance-claim
+      config:
+        tolerance: 0.01
