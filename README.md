@@ -5,6 +5,8 @@ DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插
 > **声明 / Disclaimer**：本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
 >
 > **它不替代官方医保结算 / DRG/DIP 分组**：本插件只对调用方传入的 JSON 做算术与内部一致性核对，**不做 DRG/DIP 分组、不做临床判断、不解释当地医保政策、不构成医保结算或法律结论**，也不替代官方医保结算系统、分组器及主管部门的结果。请以官方结果和人工复核为准。
+>
+> **当前验证状态（2026-12-17）**：`npm test` **28/28 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `insurance_claim_check`）；**未在运行中的 DSH profile 中安装/激活验证**；无 icon/locale 显示元数据。
 
 ## 它是什么
 
