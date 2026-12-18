@@ -1,12 +1,14 @@
 # dsh-insurance-claim
 
-DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插件（MVP `0.1.0`，host-only、纯 JS、零运行时依赖、无构建、不联网、不落盘）。
+DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插件（MVP `0.1.1`，host-only、纯 JS、零运行时依赖、无构建、不联网、不落盘）。
 
 > **声明 / Disclaimer**：本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
 >
 > **它不替代官方医保结算 / DRG/DIP 分组**：本插件只对调用方传入的 JSON 做算术与内部一致性核对，**不做 DRG/DIP 分组、不做临床判断、不解释当地医保政策、不构成医保结算或法律结论**，也不替代官方医保结算系统、分组器及主管部门的结果。请以官方结果和人工复核为准。
 >
-> **当前验证状态（2026-12-17）**：`npm test` **28/28 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `insurance_claim_check`）；**未在运行中的 DSH profile 中安装/激活验证**；无 icon/locale 显示元数据。
+> **当前验证状态（2026-12-18）**：`npm test` **28/28 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `insurance_claim_check`）；**未在运行中的 DSH profile 中安装/激活验证**；无 icon/locale 显示元数据。
+
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 ## 它是什么
 
@@ -227,23 +229,24 @@ npm test        # = node --test tests/*.test.mjs
 - `tests/plugin.test.mjs`：manifest/patch/文件布局/零依赖；README 必备声明与代码；Cordis 注册与清理、配置校验；工具参数/输出 schema 符合 DSH 子集且输出经本地镜像校验；工具执行（markdown/json、配置容差与每次覆盖）；无效输入/参数与意外异常均返回 `{ ok:false, error }`；无 `node:*`/网络/文件系统 import。
 - `tests/helpers.mjs`：DSH JSON-Schema 子集校验镜像与工具调用辅助。
 
-结果（2026-12-14，本机）：
+结果（2026-12-18 复核，本机）：
 
-- Node `v24.22.3`：`node --test tests/*.test.mjs` — **28/28 通过**；Node `v22.22.3` 同样 **28/28 通过**（覆盖 `engines.node` 两端）。
+- Node `v24.22.3`：`node --test tests/*.test.mjs` — **28/28 通过**（2026-12-14 记录：Node `v22.22.3` 同样 **28/28 通过**，覆盖 `engines.node` 两端）。
 - 额外离线探针（不在单测内，见交付报告）：用 DSH checkout `0.3.0-rc.2` 自带的 `assertSupportedJsonSchema` / `validateJsonSchemaValue` 校验工具 parameters/output schema 及 11 组代表性输出，全部通过；用其 semver 校验 `engines.dsh`：`0.3.0-rc.2`/`0.2.1`/`0.2.9` 命中，`0.4.0-0` 不命中；`cordis.patch.yml` 经 `js-yaml` 解析通过。
+- 2026-12-18 复核：用 DSH checkout（`dsh-v0.3.0-rc.4-258-g9e7a095561`，rc.4 之后）的 `assertSupportedJsonSchema` / `validateJsonSchemaValue` 校验工具 parameters/output schema 与代表性输出（clean、warning、error、format=json、缺字段、非法 tolerance）通过；semver 校验 `engines.dsh: >=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 接受 `0.3.0-rc.4`/`0.3.0`/`0.2.9`/`0.2.1`、拒绝 `0.4.0-0`。
 
 ## 验证与未验证（MVP 边界）
 
 本地已验证：
 
 - `node --test` 在 Node 24.22.3 与 Node 22.22.3 下通过（覆盖 `engines.node` 两端）。
-- 使用 DSH checkout 的 JSON-Schema 子集校验器验证参数/输出 schema 与代表性输出全部通过；semver 范围实测接受 `0.3.0-rc.2`、拒绝 `0.4.0-0`。
+- 使用 DSH checkout 的 JSON-Schema 子集校验器验证参数/输出 schema 与代表性输出全部通过；semver 范围实测接受 `0.3.0-rc.4`（及 `0.3.0-rc.2`）、拒绝 `0.4.0-0`（2026-12-18 复核）。
 - 代码零运行时依赖，静态断言无 `node:*`/`fetch`/文件系统调用。
 
 未验证 / 不包含：
 
 - **未在运行中的 DSH profile 中安装/激活**，未验证 Plugin Manager 卡片、详情页、图标、locale、HMR/重启行为；本包未提供 icon/locale 显示元数据。
-- 未在 0.3.0-rc.2 之外的 `engines.dsh` 版本实跑（`>=0.2.1-0 <0.4.0-0` 仅声明范围与 semver 探测）。
+- 未在运行中的 DSH profile 实跑；未在 `0.3.0-rc.4` 之外的 DSH 版本实跑（`>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 仅声明范围与 semver 探测）。
 - 未在真实医院/医保结算清单数据上验证；公式与 DRG 对照仅按本 README 定义做算术核对，不代表官方口径；未与任何官方分组器/结算系统比对。
 - 未实现 `policy` 的复杂政策（目录内外、乙类自付、医院级别、封顶线口径、起付线累计等）；未实现多期/重复 claim 检测、外部目录校验、发票/收费核对、附件解析。
 - 未做性能基准（大 items 数量下 Markdown 与 findings 为线性处理）；未验证极端数值/超长字符串/非 UTF-8 输入在宿主中的表现。

@@ -60,7 +60,7 @@ function errorClaim() {
 test('manifest, bundle patch and package layout are coherent', async () => {
   const pkg = JSON.parse(await readFile(new URL('package.json', ROOT), 'utf8'))
   assert.equal(pkg.name, 'dsh-insurance-claim')
-  assert.equal(pkg.version, '0.1.0')
+  assert.equal(pkg.version, '0.1.1')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -69,7 +69,7 @@ test('manifest, bundle patch and package layout are coherent', async () => {
   assert.equal(pkg.exports['./package.json'], './package.json')
   assert.deepEqual(pkg.dsh, { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
   assert.equal(pkg.engines.node, '^22.19.0 || >=24.0.0')
-  assert.equal(pkg.engines.dsh, '>=0.2.1-0 <0.4.0-0')
+  assert.equal(pkg.engines.dsh, '>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0')
   assert.match(pkg.scripts.test, /node --test/)
   assert.match(pkg.scripts.check, /node --test/)
   assert.equal(pkg.dependencies, undefined)

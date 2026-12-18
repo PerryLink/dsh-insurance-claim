@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.1 — 2026-12-18
+
+- Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in `engines.dsh` (append `>=0.3.0-0 <0.4.0-0`; existing clause kept), add the README verification stamp (`dsh-v0.3.0-rc.4` / 2026-12-18), and refresh the verification notes for the 2026-12-18 rerun (28/28 tests).
+- Bump the embedded `VERSION` constant in `lib/claim.mjs` and the package version to 0.1.1; ship this changelog in the package.
+
+## 0.1.0 — 2026-12-14
+
+- Initial MVP: host-only `insurance_claim_check` tool for medical-insurance settlement / DRG-DIP arithmetic and consistency checks; deterministic findings plus a Markdown workpaper; no network, no disk writes, zero runtime dependencies.
