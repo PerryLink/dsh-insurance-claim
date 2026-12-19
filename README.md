@@ -6,7 +6,9 @@ DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插
 >
 > **它不替代官方医保结算 / DRG/DIP 分组**：本插件只对调用方传入的 JSON 做算术与内部一致性核对，**不做 DRG/DIP 分组、不做临床判断、不解释当地医保政策、不构成医保结算或法律结论**，也不替代官方医保结算系统、分组器及主管部门的结果。请以官方结果和人工复核为准。
 >
-> **当前验证状态（2026-12-18）**：`npm test` **28/28 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `insurance_claim_check`）；**未在运行中的 DSH profile 中安装/激活验证**；无 icon/locale 显示元数据。
+> **当前验证状态（2026-12-19）**：`npm test` **28/28 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `insurance_claim_check`）；临时 profile 安装/卸载 smoke 通过，**未在运行中的 DSH profile 中激活/调用验证**；无 icon/locale 显示元数据。
+>
+> **npm 发布状态（2026-12-19）**：已发布 [`dsh-insurance-claim@0.1.1`](https://www.npmjs.com/package/dsh-insurance-claim)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.1.1`。英文说明见 [README-en.md](README-en.md)。
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
@@ -19,7 +21,18 @@ DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插
 
 **它不做什么**：不抓取/读取任何文件或数据库，不联网，不调用模型，不写盘，不保存患者信息；不查 DRG/DIP 分组器或编码目录，不做临床合理性判断，不判断是否「违规/合规/骗保」，不校验发票/收费目录/价格政策，不做多期或重复 claim 比对。
 
-## 安装与启用（未在真实 DSH profile 安装验证）
+## 安装与启用（临时 profile smoke 通过；真实 DSH GUI 未验证）
+
+```sh
+# npm 渠道（0.1.1）
+dsh plugin --profile web add dsh-insurance-claim
+
+# 或本地 tarball 渠道
+npm pack
+dsh plugin --profile web add ./dsh-insurance-claim-0.1.1.tgz
+```
+
+2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-insurance-claim-0.1.1.tgz` 安装成功（pnpm 输出 `+ dsh-insurance-claim 0.1.1`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-insurance-claim`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
 
 本包是标准 DSH host-only bundle：
 
@@ -201,6 +214,16 @@ drgPayment = weight × rate × coefficient
 - 未知字段会被忽略且不回显（不构成安全边界：仍建议只传需要的字段）。本插件不负责 DLP/密钥扫描；请自行确保样例已脱敏。
 - 不持久化、不共享数据、不请求网络；如需保存底稿，由调用方/用户自行决定并注意存放位置与访问权限。
 
+## 安全、权限与遥测
+
+- **能力面**：host-only 插件，仅注册一个模型可见工具 `insurance_claim_check`；无 Client/UI 入口、无 CLI、无后台/子进程、无持久化、无 `ctx.provide` 服务；仅一个配置项 `tolerance`。
+- **文件 / 网络 / 模型**：不导入任何 Node 内建模块，不读写文件、不联网、不调用模型；只在内存中处理传入的 `claim`，输出确定性结果。
+- **遥测**：无遥测、无崩溃上报、无使用统计，不向 PerryLink 或任何第三方发送数据。
+- **权限**：不申请/调用宿主权限服务或文件/网络能力；工具是否可被调用由宿主的工具策略/审批层决定；本插件没有自己的访问控制或 DLP 层。
+- **数据与隐私**：工具参数与结果（含底稿）会进入 DSH 会话记录并由宿主持久化；调用前请按「脱敏与隐私要求」先脱敏。本插件不做脱敏、加密或访问控制。
+- **非官方与认证**：社区插件，**不是 DeepSeek 官方插件**，未经官方审核、认证或安全审计；不声称已进入官方市场或获得官方背书；不构成医保结算、法律或合规结论。
+- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.1.1` 首包为手工 token 发布，**无 provenance**。
+
 ## 局限（MVP 边界）
 
 - **不做 DRG/DIP 分组**，不做临床判断，不判断诊断/手术/编码是否合理，不做医保/法律/合规结论。
@@ -242,10 +265,11 @@ npm test        # = node --test tests/*.test.mjs
 - `node --test` 在 Node 24.22.3 与 Node 22.22.3 下通过（覆盖 `engines.node` 两端）。
 - 使用 DSH checkout 的 JSON-Schema 子集校验器验证参数/输出 schema 与代表性输出全部通过；semver 范围实测接受 `0.3.0-rc.4`（及 `0.3.0-rc.2`）、拒绝 `0.4.0-0`（2026-12-18 复核）。
 - 代码零运行时依赖，静态断言无 `node:*`/`fetch`/文件系统调用。
+- 2026-12-19：首次发布 npm `0.1.1`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。
 
 未验证 / 不包含：
 
-- **未在运行中的 DSH profile 中安装/激活**，未验证 Plugin Manager 卡片、详情页、图标、locale、HMR/重启行为；本包未提供 icon/locale 显示元数据。
+- **未在运行中的 DSH profile 中激活/调用**（仅验证了临时 profile 安装/卸载与配置组合），未验证 Plugin Manager 卡片、详情页、图标、locale、HMR/重启行为；本包未提供 icon/locale 显示元数据。
 - 未在运行中的 DSH profile 实跑；未在 `0.3.0-rc.4` 之外的 DSH 版本实跑（`>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 仅声明范围与 semver 探测）。
 - 未在真实医院/医保结算清单数据上验证；公式与 DRG 对照仅按本 README 定义做算术核对，不代表官方口径；未与任何官方分组器/结算系统比对。
 - 未实现 `policy` 的复杂政策（目录内外、乙类自付、医院级别、封顶线口径、起付线累计等）；未实现多期/重复 claim 检测、外部目录校验、发票/收费核对、附件解析。
