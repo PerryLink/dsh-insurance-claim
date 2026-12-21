@@ -3,7 +3,7 @@
 # `tolerance` is the default comparison tolerance in 元 (0.01 = 1 分); a tool
 # call may override it per call. See README.md for formulas and scope limits.
 - insert:
-    - id: dsh-insurance-claim
+    - id: perrylink-insurance-claim
       name: dsh-insurance-claim
       config:
         tolerance: 0.01
