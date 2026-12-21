@@ -1,6 +1,6 @@
 {
   "name": "dsh-insurance-claim",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "医保结算清单/DRG-DIP 算术与一致性核对工具：核对逐项金额、总额、可选政策字段与 DRG 测算，输出核对底稿与差异清单（仅算术提示，不做分组或临床判断）。",
   "type": "module",
   "main": "./index.js",

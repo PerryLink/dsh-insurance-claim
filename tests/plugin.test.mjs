@@ -60,7 +60,7 @@ function errorClaim() {
 test('manifest, bundle patch and package layout are coherent', async () => {
   const pkg = JSON.parse(await readFile(new URL('package.json', ROOT), 'utf8'))
   assert.equal(pkg.name, 'dsh-insurance-claim')
-  assert.equal(pkg.version, '0.1.1')
+  assert.equal(pkg.version, '0.1.2')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')

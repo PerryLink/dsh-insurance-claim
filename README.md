@@ -1,6 +1,6 @@
 # dsh-insurance-claim
 
-DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插件（MVP `0.1.1`，host-only、纯 JS、零运行时依赖、无构建、不联网、不落盘）。
+DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插件（MVP `0.1.2`，host-only、纯 JS、零运行时依赖、无构建、不联网、不落盘）。
 
 > **声明 / Disclaimer**：本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
 >
@@ -8,7 +8,7 @@ DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插
 >
 > **当前验证状态（2026-12-19）**：`npm test` **28/28 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `insurance_claim_check`）；临时 profile 安装/卸载 smoke 通过，**未在运行中的 DSH profile 中激活/调用验证**；无 icon/locale 显示元数据。
 >
-> **npm 发布状态（2026-12-19）**：已发布 [`dsh-insurance-claim@0.1.1`](https://www.npmjs.com/package/dsh-insurance-claim)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.1.1`。英文说明见 [README-en.md](README-en.md)。
+> **npm 发布状态（2026-12-19）**：已发布 [`dsh-insurance-claim@0.1.2`](https://www.npmjs.com/package/dsh-insurance-claim)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.1.2`。英文说明见 [README-en.md](README-en.md)。
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
@@ -24,7 +24,7 @@ DeepSeek Harness 的**医保结算清单 / DRG-DIP 算术与一致性核对**插
 ## 安装与启用（临时 profile smoke 通过；真实 DSH GUI 未验证）
 
 ```sh
-# npm 渠道（0.1.1）
+# npm 渠道（0.1.2）
 dsh plugin --profile web add dsh-insurance-claim
 
 # 或本地 tarball 渠道
@@ -32,7 +32,7 @@ npm pack
 dsh plugin --profile web add ./dsh-insurance-claim-0.1.1.tgz
 ```
 
-2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-insurance-claim-0.1.1.tgz` 安装成功（pnpm 输出 `+ dsh-insurance-claim 0.1.1`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-insurance-claim`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
+2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-insurance-claim-0.1.1.tgz` 安装成功（pnpm 输出 `+ dsh-insurance-claim 0.1.2`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-insurance-claim`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
 
 本包是标准 DSH host-only bundle：
 
@@ -222,7 +222,7 @@ drgPayment = weight × rate × coefficient
 - **权限**：不申请/调用宿主权限服务或文件/网络能力；工具是否可被调用由宿主的工具策略/审批层决定；本插件没有自己的访问控制或 DLP 层。
 - **数据与隐私**：工具参数与结果（含底稿）会进入 DSH 会话记录并由宿主持久化；调用前请按「脱敏与隐私要求」先脱敏。本插件不做脱敏、加密或访问控制。
 - **非官方与认证**：社区插件，**不是 DeepSeek 官方插件**，未经官方审核、认证或安全审计；不声称已进入官方市场或获得官方背书；不构成医保结算、法律或合规结论。
-- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.1.1` 首包为手工 token 发布，**无 provenance**。
+- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.1.2` 首包为手工 token 发布，**无 provenance**。
 
 ## 局限（MVP 边界）
 
@@ -265,7 +265,7 @@ npm test        # = node --test tests/*.test.mjs
 - `node --test` 在 Node 24.22.3 与 Node 22.22.3 下通过（覆盖 `engines.node` 两端）。
 - 使用 DSH checkout 的 JSON-Schema 子集校验器验证参数/输出 schema 与代表性输出全部通过；semver 范围实测接受 `0.3.0-rc.4`（及 `0.3.0-rc.2`）、拒绝 `0.4.0-0`（2026-12-18 复核）。
 - 代码零运行时依赖，静态断言无 `node:*`/`fetch`/文件系统调用。
-- 2026-12-19：首次发布 npm `0.1.1`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。
+- 2026-12-19：首次发布 npm `0.1.2`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。
 
 未验证 / 不包含：
 

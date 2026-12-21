@@ -1,6 +1,6 @@
 # dsh-insurance-claim
 
-Arithmetic and consistency checker for medical-insurance settlement lists / DRG-DIP settlements, as a DeepSeek Harness plugin. MVP version **0.1.1** · Apache-2.0 · host-only · pure ESM JavaScript, no build step, zero runtime dependencies, no network, no disk writes.
+Arithmetic and consistency checker for medical-insurance settlement lists / DRG-DIP settlements, as a DeepSeek Harness plugin. MVP version **0.1.2** · Apache-2.0 · host-only · pure ESM JavaScript, no build step, zero runtime dependencies, no network, no disk writes.
 
 > **Community plugin — not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are names of their respective owners.
 >
@@ -9,7 +9,7 @@ Arithmetic and consistency checker for medical-insurance settlement lists / DRG-
 > **Status (2026-12-19):** `npm test` **28/28 pass**; **no CLI** (no `bin/`, only the `insurance_claim_check` tool); temporary-profile install/uninstall smoke succeeded, but activation/invocation inside a running DSH profile is **unverified**; no icon/locale display metadata.
 
 - Chinese README: [README.md](README.md)
-- npm: [`dsh-insurance-claim@0.1.1`](https://www.npmjs.com/package/dsh-insurance-claim) — first published 2026-12-19 with a manual npm token (**no provenance / OIDC attestation**)
+- npm: [`dsh-insurance-claim@0.1.2`](https://www.npmjs.com/package/dsh-insurance-claim) — first published 2026-12-19 with a manual npm token (**no provenance / OIDC attestation**)
 - GitHub: <https://github.com/PerryLink/dsh-insurance-claim>
 - Verified against DeepSeek Harness `0.3.0-rc.4` (2026-12-18); see [Verification](#verification)
 
@@ -25,7 +25,7 @@ It does **not** read files or databases, use the network, call a model, write to
 ## Install
 
 ```sh
-# npm channel (0.1.1)
+# npm channel (0.1.2)
 dsh plugin --profile web add dsh-insurance-claim
 
 # local tarball channel
@@ -132,7 +132,7 @@ The Markdown workpaper contains: header metadata; item table; totals check; poli
 - **Telemetry:** none; nothing is sent to PerryLink or any third party; no analytics or crash reporting.
 - **Permissions:** the plugin requests no host permission service or capability. Tool invocation is subject to the host's tool policy/approval layer. No built-in access control or DLP.
 - **Not official / not certified:** community plugin, **not** a DeepSeek official plugin, not reviewed, certified or audited by DeepSeek; it is not an official market listing and no such claim is made.
-- **Supply chain:** Apache-2.0, zero runtime dependencies, no build step, no install scripts. The first npm publication (`0.1.1`) was made manually with an npm token, **no provenance**.
+- **Supply chain:** Apache-2.0, zero runtime dependencies, no build step, no install scripts. The first npm publication (`0.1.2`) was made manually with an npm token, **no provenance**.
 
 ## Limits (MVP)
 
@@ -154,7 +154,7 @@ Tests (`npm test` = `node --test tests/*.test.mjs`), 2026-12-18, Node `v24.22.3`
 - `tests/claim.test.mjs`: clean output/workpaper determinism; amount, items-total and total-equation errors; tolerance defaults/overrides/boundaries/floating-point noise; negative fund/self-pay; policy matching/mismatch/cap/`max(0)`; policy incomplete and cap hints; DRG matching/default coefficient/difference-hint/only-vs-fundPayment; DRG incomplete/negative; group-code format; duplicate items; negatives/zeros; empty items; missing/non-number validation; optional `null`/unknown-field privacy; Markdown escaping; extreme values/overflow; fixed finding order.
 - `tests/plugin.test.mjs`: manifest/patch/layout/zero dependencies; README claims; Cordis registration and cleanup, config validation; parameter/output schema against the DSH subset and representative outputs; markdown/json execution; invalid input/parameter handling; no filesystem/network imports.
 - 2026-12-18: DSH checkout (`dsh-v0.3.0-rc.4-258-g9e7a095561`) JSON-Schema subset validation of parameters/outputs and semver probing of `engines.dsh` (`0.3.0-rc.4`, `0.3.0`, `0.2.9`, `0.2.1` accepted; `0.4.0-0` rejected).
-- 2026-12-19: npm first publication of `0.1.1`; temporary-profile install/uninstall smoke and `dsh --profile smoke --dump-config` composition on DSH `0.3.0-rc.4` succeeded.
+- 2026-12-19: npm first publication of `0.1.2`; temporary-profile install/uninstall smoke and `dsh --profile smoke --dump-config` composition on DSH `0.3.0-rc.4` succeeded.
 
 **Unverified / not included:**
 
