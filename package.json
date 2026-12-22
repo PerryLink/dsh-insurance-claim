@@ -1,6 +1,6 @@
 {
   "name": "dsh-insurance-claim",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Medical insurance settlement and DRG/DIP arithmetic consistency checker for DeepSeek Harness: verifies item amounts, totals, optional policy templates, and DRG parameter calculations, outputting structured findings and Markdown workpapers.",
   "type": "module",
   "main": "./index.js",

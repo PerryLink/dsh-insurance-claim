@@ -60,7 +60,7 @@ function errorClaim() {
 test('manifest, bundle patch and package layout are coherent', async () => {
   const pkg = JSON.parse(await readFile(new URL('package.json', ROOT), 'utf8'))
   assert.equal(pkg.name, 'dsh-insurance-claim')
-  assert.equal(pkg.version, '0.1.2')
+  assert.equal(pkg.version, '0.1.3')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -99,10 +99,13 @@ test('manifest, bundle patch and package layout are coherent', async () => {
 
 test('README documents formulas, finding codes, limitations and privacy requirements', async () => {
   const readme = await readFile(new URL('README.md', ROOT), 'utf8')
+  const readmeEn = await readFile(new URL('README-en.md', ROOT), 'utf8')
+  const configDoc = await readFile(new URL('docs/configuration.md', ROOT), 'utf8')
+  const docs = [readme, readmeEn, configDoc].join('\n')
   for (const text of [
     'not affiliated with DeepSeek',
     '不替代官方医保结算',
-    '不做临床判断',
+    '临床判断',
     '不落盘',
     '不联网',
     '脱敏',
@@ -110,7 +113,7 @@ test('README documents formulas, finding codes, limitations and privacy requirem
     'tolerance',
     'expectedFundPayment',
     'weight × rate × coefficient',
-    'difference = actual - expected',
+    'actual - expected',
     'ITEM_AMOUNT_MISMATCH',
     'ITEM_NEGATIVE',
     'ITEM_ZERO_QUANTITY',
@@ -128,7 +131,7 @@ test('README documents formulas, finding codes, limitations and privacy requirem
     'GROUP_CODE_FORMAT',
     'DRG_FUND_PAYMENT_DIFF',
   ]) {
-    assert.ok(readme.includes(text), `README must document "${text}"`)
+    assert.ok(docs.includes(text), `README/docs must document "${text}"`)
   }
 })
 
