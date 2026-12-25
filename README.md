@@ -63,7 +63,7 @@ dsh plugin --profile web add dsh-insurance-claim
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.3.0-rc.4 <0.4.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.3.0-rc.4 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
