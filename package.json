@@ -17,7 +17,8 @@
     "README-en.md",
     "docs/*.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "skills"
   ],
   "dsh": {
     "manifestVersion": 1,

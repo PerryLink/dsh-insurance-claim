@@ -20,7 +20,7 @@ dsh plugin --profile web add dsh-insurance-claim
 
 2. Optionally adjust the default currency tolerance (`tolerance`, default `0.01`) in `cordis.patch.yml`.
 
-3. Invoke `insurance_claim_check` with a de-identified `claim` JSON (using `patient.maskedId` only) and optional `tolerance` and `format` (`"markdown"` or `"json"`).
+3. Try in chat: `Run insurance_claim_check on this de-identified claim JSON (patient.maskedId only) and output a Markdown workpaper`, passing `claim` and optional `tolerance` / `format` (`"markdown"` or `"json"`).
 
 ## Core Capabilities
 

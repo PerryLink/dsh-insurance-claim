@@ -20,7 +20,7 @@ dsh plugin --profile web add dsh-insurance-claim
 
 2. 在 `cordis.patch.yml` 中按需调整默认金额容差 `tolerance`（默认 `0.01` 元）。
 
-3. 在 DSH 会话中调用 `insurance_claim_check`，传入已脱敏的 `claim` JSON 对象（`patient` 仅提供 `maskedId`）及可选 `tolerance`、`format`（`"markdown"` 或 `"json"`）。
+3. 在 DSH 会话中直接试一句：`用 insurance_claim_check 核对这份已脱敏的医保结算 JSON（仅含 patient.maskedId），输出中文 Markdown 核对底稿`，传入 `claim` 及可选 `tolerance`、`format`（`"markdown"` 或 `"json"`）。
 
 ## 核心能力
 
