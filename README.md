@@ -6,6 +6,11 @@
 
 面向 DeepSeek Harness（DSH）的离线医保结算清单 / DRG-DIP 算术与一致性核对插件（host-only 纯 JS、零运行时依赖、不联网、不落盘），逐项核对金额、总额构成、可选通用政策模板与 DRG 测算参数，输出结构化 findings 与中文 Markdown 核对底稿。
 
+
+### 装完后第一句试试
+
+> 使用 dsh-insurance-claim 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-insurance-claim` 注册单个工具 `insurance_claim_check`，对调用方传入的脱敏医保结算清单 JSON 执行确定性内存算术核对，覆盖 16 类检查代码（逐项 `数量 × 单价 = 金额`、负数/零值/重复项、明细合计与基金+自付总额构成、可选通用 `policy` 模板对照及 `drg` 测算提示），并默认生成含明细表、总额核对、差异清单与免责声明的中文 Markdown 底稿。本插件不做 DRG/DIP 分组或临床判断，不替代官方医保结算系统与主管部门结论。
@@ -21,6 +26,11 @@ dsh plugin --profile web add dsh-insurance-claim
 2. 在 `cordis.patch.yml` 中按需调整默认金额容差 `tolerance`（默认 `0.01` 元）。
 
 3. 在 DSH 会话中直接试一句：`用 insurance_claim_check 核对这份已脱敏的医保结算 JSON（仅含 patient.maskedId），输出中文 Markdown 核对底稿`，传入 `claim` 及可选 `tolerance`、`format`（`"markdown"` 或 `"json"`）。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -63,7 +73,7 @@ dsh plugin --profile web add dsh-insurance-claim
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-alpha.1 <0.5.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

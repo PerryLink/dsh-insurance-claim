@@ -24,7 +24,10 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "engines": {
     "node": ">=24.9.0 <25",
@@ -44,7 +47,8 @@
     "dip",
     "settlement",
     "arithmetic-check",
-    "medicare"
+    "medicare",
+    "perrylink"
   ],
   "license": "Apache-2.0",
   "repository": {

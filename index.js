@@ -122,7 +122,14 @@ function inputObject(args) {
   return args !== null && typeof args === 'object' && !Array.isArray(args) ? args : {}
 }
 
-function makeCheckTool(settings) {
+function mergeSignals(fiberSignal, execSignal) {
+  const signals = [fiberSignal, execSignal].filter(Boolean)
+  if (signals.length === 0) return undefined
+  if (signals.length === 1) return signals[0]
+  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+}
+
+function makeCheckTool(settings, fiberSignal) {
   return {
     name: TOOL_NAME,
     description: [
@@ -135,6 +142,7 @@ function makeCheckTool(settings) {
       '默认返回中文「核对底稿」Markdown（项目明细表、总额核对、可选政策/DRG 测算、差异清单、免责声明）与结构化 findings；',
       'format=json 时只返回结构化结果。输入/参数无效时返回 { ok: false, error }，不抛异常。',
     ].join(''),
+    isConcurrencySafe: () => true,
     parameters: PARAMETERS_SCHEMA,
     output: {
       schema: OUTPUT_SCHEMA,
@@ -148,8 +156,10 @@ function makeCheckTool(settings) {
         return [{ type: 'text', text: JSON.stringify(value, null, 2) }]
       },
     },
-    async execute(args) {
+    async execute(args, exec) {
       try {
+        const signal = mergeSignals(fiberSignal, exec?.signal)
+        if (signal?.aborted) return { ok: false, error: 'insurance_claim_check aborted' }
         const input = inputObject(args)
         const tolerance = input.tolerance === undefined || input.tolerance === null
           ? settings.tolerance
@@ -187,8 +197,10 @@ function normalizeConfig(config) {
  * @param {{ tolerance?: number }} [config] row config: tolerance (元, default 0.01)
  */
 export function apply(ctx, config = {}) {
+  const fiberSignal = ctx?.fiber?.signal
+  if (fiberSignal?.aborted) return
   const settings = normalizeConfig(config)
-  const tool = makeCheckTool(settings)
+  const tool = makeCheckTool(settings, fiberSignal)
   ctx.effect(() => {
     const dispose = ctx.tools.register(tool)
     return () => {
