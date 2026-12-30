@@ -9,7 +9,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-insurance-claim 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `insurance_claim_check` 核对这份已脱敏的医保结算 JSON（仅含 `patient.maskedId`），输出中文 Markdown 核对底稿。
 
 ## 简介
 
@@ -73,7 +73,7 @@ dsh plugin --profile web add dsh-insurance-claim
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
+Node `^24.22.3 || >=26.13.1` · DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -113,3 +113,4 @@ node --test tests/*.test.mjs
 基于 [Apache-2.0](LICENSE) 许可证发布。本插件为社区作品，与 DeepSeek 官方无关。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->

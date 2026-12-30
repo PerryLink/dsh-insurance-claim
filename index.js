@@ -122,11 +122,8 @@ function inputObject(args) {
   return args !== null && typeof args === 'object' && !Array.isArray(args) ? args : {}
 }
 
-function mergeSignals(fiberSignal, execSignal) {
-  const signals = [fiberSignal, execSignal].filter(Boolean)
-  if (signals.length === 0) return undefined
-  if (signals.length === 1) return signals[0]
-  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+function isAborted(fiberSignal, execSignal) {
+  return Boolean(fiberSignal?.aborted || execSignal?.aborted)
 }
 
 function makeCheckTool(settings, fiberSignal) {
@@ -158,8 +155,7 @@ function makeCheckTool(settings, fiberSignal) {
     },
     async execute(args, exec) {
       try {
-        const signal = mergeSignals(fiberSignal, exec?.signal)
-        if (signal?.aborted) return { ok: false, error: 'insurance_claim_check aborted' }
+        if (isAborted(fiberSignal, exec?.signal)) return { ok: false, error: 'insurance_claim_check aborted' }
         const input = inputObject(args)
         const tolerance = input.tolerance === undefined || input.tolerance === null
           ? settings.tolerance
@@ -198,7 +194,7 @@ function normalizeConfig(config) {
  */
 export function apply(ctx, config = {}) {
   const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
+  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
   const settings = normalizeConfig(config)
   const tool = makeCheckTool(settings, fiberSignal)
   ctx.effect(() => {
